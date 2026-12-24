@@ -75,7 +75,7 @@ ros2 interface show aip_fleet_msgs/msg/FleetHeartbeat
 | 원인 | 설명 | 조치 |
 |---|---|---|
 | ROS_DOMAIN_ID 불일치 | 차량과 중앙 PC가 다른 domain이면 discovery되지 않음 | `ROS_DOMAIN_ID=42` 확인 |
-| DDS discovery 문제 | FastDDS/Discovery Server/SIMPLE 설정 불일치 | 최신 `docs/HANDOFF.md`와 network memory 확인 |
+| DDS discovery 문제 | FastDDS/Discovery Server/SIMPLE 설정 불일치 | `docs/ARCHITECTURE.md`의 통신 구성 확인 |
 | Message Type 불일치 | `FleetHeartbeat.msg` 필드가 서로 다르면 DDS endpoint가 매칭되지 않음 | 차량/중앙 빌드의 msg 계약 확인 |
 | 네임스페이스 불일치 | 구형 `main/scout_*`와 최신 `aip1/aip2/aip3` 혼재 | 최신 기준으로 topic 확인 |
 
@@ -244,8 +244,7 @@ ros2 topic echo /aip1/cmd_vel --once
 1. 실제 코드와 launch 파일
 2. `README.md`
 3. `docs/ARCHITECTURE.md`
-4. `docs/HANDOFF.md`
-5. `docs/agent_context/conversation_log.md`
+4. `docs/DEVELOPMENT_TIMELINE.md`
 
 정리 필요:
 

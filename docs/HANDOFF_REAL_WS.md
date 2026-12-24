@@ -449,8 +449,6 @@ export FASTRTPS_DEFAULT_PROFILES_FILE=~/aip_swarm_ws/config/fastdds_client_profi
 | FastDDS 클라이언트 프로파일 | `config/fastdds_sim_profile.xml` (실차용은 별도 확인) |
 | 네임스페이스 규약 전체 | `docs/ARCHITECTURE.md` |
 | 보안 규칙 | `docs/SECURITY.md` |
-| 의사결정 이력 | `docs/agent_context/conversation_log.md` |
-| 차량 스펙 메모리 | `docs/agent_context/memory/project_fleet_vehicle_specs.md` |
 
 ---
 

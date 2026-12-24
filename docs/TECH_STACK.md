@@ -19,19 +19,3 @@
 | Transport/Network | FastDDS, Discovery Server config, micro-ROS Agent | `config/`, `docker/central`, docs | 운영 이력은 문서 기준 |
 | Deployment | Docker, Docker Compose | `docker/sim`, `docker/central` | sim 실행과 central stack 구성 |
 | Logging/Telemetry | rosbag2, InfluxDB optional | docs, telemetry package | 운영 보조 기능 |
-
-## 코드에서 확인되지 않거나 주의할 기술
-
-| 기술/표현 | 상태 | 면접에서의 안전한 말 |
-|---|---|---|
-| rosbridge/roslibjs | 메인 dashboard 코드에서는 사용 확인 안 됨 | "현재는 FastAPI backend가 bridge 역할을 합니다." |
-| Vue | 사용 확인 안 됨 | "Vue는 사용했다고 말하지 않습니다." |
-| React | Foxglove extension에서 확인됨 | "메인 dashboard가 아니라 보조 Foxglove panel에 사용됐습니다." |
-| YOLO fire/smoke 성능 | 모델/검증 확인 필요 | "연동 코드가 있고 성능 검증은 추가 확인이 필요합니다." |
-| MLOps | 이 저장소의 핵심 구현으로 보기 어려움 | "면접에서는 Docker/테스트/문서화 중심으로 말합니다." |
-
-## 직무 연결 요약
-
-- 클로봇 관점: ROS2, 센서 연동, 제어 명령, 웹관제, 테스트/배포 설명에 강점이 있다.
-- 로보티즈 관점: ROS2, Nav2/Localization 이해, Linux/Docker, 모바일로봇 테스트와 문서화 경험으로 연결한다.
-- 신입 관점: "능숙"보다 "코드를 읽고 구조를 설명하며 부족한 부분을 확인 필요로 분리할 수 있음"을 강조한다.

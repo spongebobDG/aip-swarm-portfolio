@@ -188,8 +188,6 @@ flowchart LR
 
 ## 8. 개선 방향
 
-클로봇 로봇 응용 SW 개발자 직무와 연결해 다음 방향으로 개선하면 좋다.
-
 | 개선 방향 | 이유 | 우선순위 |
 |---|---|---|
 | 차량별 제어 계약 문서화 | `cmd_vel`, `override_cmd_vel`, `estop`, `heartbeat`, `odom` topic을 차량별로 명확히 정리하면 통합 역량을 보여주기 좋음 | 높음 |
@@ -203,22 +201,7 @@ flowchart LR
 | 수동 teleop keepout hard gate | 운영자 경고를 넘어 위험 구역에서 `cmd_vel`을 차단하는 safety gate 구현 | 중간 |
 | aip3 STS3215 driver 연결 검증 | custom vehicle을 포트폴리오에서 명확히 설명하려면 실제 driver/topic/odom 계약이 필요 | 중간 |
 
-## 9. 예상 면접 질문 10개와 답변 방향
-
-| 질문 | 답변 방향 |
-|---|---|
-| 1. 서브차량은 어떤 명령으로 움직이나요? | 공통적으로 `geometry_msgs/Twist` 기반 `cmd_vel`을 최종 입력으로 사용한다고 설명한다. 웹/자율/군집 명령은 `twist_mux`를 거쳐 최종 `cmd_vel`로 합쳐진다. |
-| 2. 웹에서 수동 주행 버튼을 누르면 어떤 경로로 모터까지 가나요? | `index.html` → WebSocket `/ws` → `dashboard_server.py` → `/fleet/override`/`override_cmd_vel` → `supervisor_node`/`twist_mux` → `cmd_vel` → 하위 driver 순서로 설명한다. |
-| 3. `Twist` 메시지에서 어떤 값을 사용하나요? | 주행에는 `linear.x`와 `angular.z`를 사용한다. `serial_bridge.py`가 이 두 값을 ESP32 `CMD_VEL` payload로 보낸다. |
-| 4. 실차 모터 제어는 어디까지 구현되어 있나요? | `aip1`은 ESP32 UART protocol, BTS7960 PWM, encoder feedback, watchdog까지 확인된다. 다른 차량은 TurtleBot3 외부 bringup 또는 TODO가 있어 차량별로 구분해 설명한다. |
-| 5. `serial_bridge.py`는 어떤 역할인가요? | ROS2 `cmd_vel`을 UART packet으로 변환하고, ESP32 encoder feedback을 ROS2 `odom`/TF로 변환하는 bridge라고 설명한다. |
-| 6. E-Stop은 어떻게 처리되나요? | 웹/Watchdog이 `/fleet/override` `CMD_ESTOP`을 발행하고, supervisor가 차량별 `estop`, `estop_lock`, zero `Twist`를 발행한다고 설명한다. 단 lock 활성화 여부는 차량별 config 확인 필요라고 말한다. |
-| 7. 통신이 끊기면 어떻게 되나요? | watchdog은 heartbeat offline을 연속 감지하면 E-Stop을 발행한다. ESP32 main AGV firmware에도 command watchdog이 있어 명령이 끊기면 PWM을 0으로 만든다. |
-| 8. `twist_mux`를 왜 사용했나요? | 수동 override, 군집 coordinator, stuck escape, autonomy 명령의 우선순위를 명확히 하기 위해 사용했다고 설명한다. |
-| 9. joystick이나 keyboard 제어가 있나요? | 물리 joystick node는 확인되지 않았고, 웹 UI의 keyboard drive(W/A/S/D, 방향키, Space)는 확인됐다고 정확히 답한다. |
-| 10. 현재 가장 큰 한계와 개선점은 무엇인가요? | 차량별 하위 드라이버 완성도 차이, E-Stop lock 검증, scout firmware 메시지 정합, command ACK/latency 측정 부족을 개선하겠다고 답한다. |
-
-## 10. 내가 직접 확인해야 할 TODO
+## 9. 남은 확인 항목
 
 - 실제 실행 환경에서 `ros2 topic list -t`로 각 차량의 `cmd_vel`, `override_cmd_vel`, `estop`, `heartbeat`, `odom` topic을 확인한다.
 - 웹 수동 주행 시 `ros2 topic echo /<vehicle>/cmd_vel`과 실제 차량 움직임을 함께 녹화한다.

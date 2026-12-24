@@ -79,7 +79,7 @@ fi
 
 # 워크스페이스 루트 확인
 WS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-[[ -f "$WS_ROOT/CLAUDE.md" ]] \
+[[ -f "$WS_ROOT/CONTRIBUTING.md" ]] \
     || die "워크스페이스 루트를 찾을 수 없습니다: $WS_ROOT"
 info "워크스페이스: $WS_ROOT"
 cd "$WS_ROOT"

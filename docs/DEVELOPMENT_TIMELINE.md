@@ -856,7 +856,7 @@ firmware/
 | YAML config | 11 | nav2×3, slam_toolbox×3, patrol×3, twist_mux |
 | TypeScript 패널 | 3 | EStopPanel, FleetDashboard, OverridePanel |
 | 보안·설정 | 4 | sros2_policy.xml, sros2_init.sh, dhcp_reservations.md, vehicles.yaml |
-| 문서·규약 | 5 | CLAUDE.md, FleetHeartbeat.msg, fleet_overview.json, package.xml, 메모리 |
+| 문서·규약 | 5 | 작업 규약, FleetHeartbeat.msg, fleet_overview.json, package.xml, 메모리 |
 
 **신중하게 교체하지 않은 것**: `def main()`, `if __name__ == '__main__'`, `main_agv`(디렉토리명), `peer_1/2/3`(시뮬 전용), `node_modules/` 내 `"main"` 키.
 
@@ -937,5 +937,4 @@ firmware/
 
 ---
 
-*이 문서는 `docs/agent_context/conversation_log.md`와 `pending_tasks.md`를 기반으로 작성됨.*
 *마지막 업데이트: 2026-06-22*

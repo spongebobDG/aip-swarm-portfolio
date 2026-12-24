@@ -10,9 +10,9 @@
 #   1. rsync the workspace over SSH, excluding build artifacts and secrets
 #   2. (optional) hand off a tarball for offline transfer if SSH unavailable
 #
-# What the agent on the Ubuntu side needs to read first:
-#   ~/aip_swarm_ws/CLAUDE.md
-#   ~/aip_swarm_ws/docs/HANDOFF.md
+# Read first on the Ubuntu side:
+#   ~/aip_swarm_ws/README.md
+#   ~/aip_swarm_ws/docs/ARCHITECTURE.md
 
 set -euo pipefail
 
@@ -105,8 +105,8 @@ cat <<NEXT
 Next steps on $REMOTE:
   1. ssh $REMOTE
   2. cd $DEST
-  3. Read CLAUDE.md (agent instructions)
-  4. Read docs/HANDOFF.md (project handoff)
+  3. Read README.md
+  4. Read docs/ARCHITECTURE.md
   5. cp docker/central/.env.example docker/central/.env  # fill real creds
   6. Smoke test:
        docker compose -f docker/sim/docker-compose.yml up --build

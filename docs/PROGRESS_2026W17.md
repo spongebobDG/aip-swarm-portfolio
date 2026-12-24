@@ -147,4 +147,3 @@ SROS2 keystore 생성 완료 (`config/security/keystore/`), `with_security:=true
 
 ---
 
-*이 문서는 `docs/agent_context/conversation_log.md` 및 `docs/agent_context/pending_tasks.md`를 기반으로 자동 생성됩니다.*

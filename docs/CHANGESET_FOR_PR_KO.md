@@ -61,10 +61,8 @@
 - `docs/CHANGESET_FOR_PR_KO.md`
   - 이 파일. 실제 PR에 들어갈 파일 목록.
 
-- `docs/agent_context/conversation_log.md`
   - 통합 과정의 결정과 검증 이력.
 
-- `docs/agent_context/pending_tasks.md`
   - 남은 작업 우선순위.
 
 ## PR 전에 다시 확인할 명령
