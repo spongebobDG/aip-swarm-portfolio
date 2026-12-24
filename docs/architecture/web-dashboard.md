@@ -142,27 +142,16 @@ sequenceDiagram
 
 ## 7. 개선 방향
 
-클로봇 로봇 응용 SW 개발자 직무와 연결해 다음 방향으로 개선하면 좋다.
-
 | 개선 방향 | 이유 | 우선순위 |
 |---|---|---|
 | WebSocket 메시지 스키마 문서화 | 관제 UI와 ROS2 backend 사이 계약을 명확히 설명할 수 있음 | 높음 |
 | reconnect 상태 세분화 | 로봇 관제에서는 네트워크 단절/복구 상황이 중요하므로 연결 상태, 마지막 수신 시각, 데이터 stale 여부를 표시하면 좋음 | 높음 |
 | E-Stop 감사 로그 추가 | 누가, 언제, 어떤 차량에 E-Stop/해제 명령을 보냈는지 기록하면 안전 관점 설명력이 좋아짐 | 높음 |
-| 제어권 lock 정책 문서화 | 다중 operator 환경에서 명령 충돌을 어떻게 막는지 면접에서 설명하기 좋음 | 높음 |
+| 제어권 lock 정책 문서화 | 다중 operator 환경에서 명령 충돌을 어떻게 막는지 명확해짐 | 높음 |
 | WebSocket command ACK 추가 | 버튼 클릭 후 ROS2 publish/action/service 성공 여부를 명확히 UI에 표시할 수 있음 | 중간 |
 | 상태/에러 로그 패널 강화 | ROS2 topic 수신 끊김, WebSocket reconnect, camera frame stale, action rejected 등을 한 화면에서 추적 가능 | 중간 |
 | 프론트 구조 분리 | `index.html` 단일 파일을 module 단위로 분리하면 유지보수성과 테스트 가능성이 좋아짐 | 중간 |
 | rosbridge 적용 검토 | 브라우저가 ROS topic과 직접 통신해야 하는 요구가 생기면 `rosbridge`/`roslibjs`를 검토할 수 있음. 현재 코드에서는 사용 확인 안 됨 | 낮음 |
-| Foxglove 패널과 메인 Dashboard 역할 분리 | 현장 운영용 웹관제와 개발/디버깅용 Foxglove 패널의 목적을 명확히 나누면 포트폴리오 설명이 깔끔해짐 | 중간 |
+| Foxglove 패널과 메인 Dashboard 역할 분리 | 현장 운영용 웹관제와 개발/디버깅용 Foxglove 패널의 목적을 명확히 나눌 수 있음 | 중간 |
 | 카메라 frame 상태 표시 | FPS, 마지막 frame 수신 시각, frame source, stale 표시를 넣으면 비전 연동 신뢰성을 설명하기 좋음 | 중간 |
 | 인증/권한 관리 | 실제 관제 시스템 관점에서 operator 인증과 권한 분리는 중요한 개선 포인트 | 중간 |
-
-## 8. 면접에서 설명할 포인트
-
-1. 메인 웹관제는 React/Vue 앱이 아니라 `FastAPI + 정적 HTML/JavaScript + WebSocket` 구조라고 설명한다.
-2. ROS2 통신은 브라우저가 직접 수행하지 않고, `dashboard_server.py`의 `rclpy` Node가 ROS2와 WebSocket 사이를 중계한다고 설명한다.
-3. `rosbridge`/`roslibjs`는 현재 코드에서 확인되지 않으므로 사용했다고 말하지 않는다.
-4. Foxglove 패널은 별도 React/TypeScript extension이며, 메인 웹관제와 같은 실행 경로가 아니라 보조 관제/디버깅 UI로 설명한다.
-5. 안전 관련 기능은 `E-Stop`, `override`, `control_lock`, `watchdog/supervisor`와 연결해서 설명한다.
-6. 카메라/열화상 표시는 WebSocket base64 frame 또는 stream URL 기반 표시가 확인되지만, 실제 현장 성능은 별도 검증 필요로 설명한다.

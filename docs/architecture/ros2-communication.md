@@ -1,6 +1,6 @@
 # ROS2 Communication 분석
 
-> 목적: 이 문서는 코드에서 확인되는 ROS2 패키지, Node, Topic, Service, Action, Message Type, Parameter, Launch Argument를 포트폴리오와 면접 설명에 사용할 수 있도록 정리한다.
+> 코드에서 확인되는 ROS 2 패키지, Node, Topic, Service, Action, Message Type, Parameter, Launch Argument를 정리한 문서입니다.
 
 ## 1. 확인 기준
 
@@ -149,34 +149,9 @@
 | Action Server | Custom action server | `src/` 전체 검색 | 프로젝트 내부 custom action server 구현 여부 | TODO | TODO | TODO | 찾지 못함 |
 | Service Server | Custom `AssignMission` server | `src/` 전체 검색 | `AssignMission.srv` 사용 server 여부 | TODO | TODO | `aip_fleet_msgs/srv/AssignMission` | 찾지 못함 |
 
-## 4. 면접에서 설명할 때 주의할 점
-
-- `ROS2를 사용했다`는 표현은 가능하지만, 어떤 Node가 어떤 Topic/Service/Action으로 통신하는지 위 표 기준으로 설명해야 한다.
-- `Nav2를 직접 구현했다`가 아니라, 코드상으로는 `NavigateToPose` Action Client를 통해 Nav2에 goal을 전달하는 구조라고 설명하는 것이 안전하다.
-- `웹관제`는 React/Vue 코드가 확인된 구조라기보다, 현재 코드 기준으로는 Python `dashboard_server`가 ROS2와 웹 UI 사이를 연결하는 역할로 확인된다.
-- `Vision Camera Integration`은 `vision_pi_bridge_node`, `central_fusion_node`, camera launch, image topic이 확인된다. 실제 카메라 모델/실행 영상은 TODO로 남기는 것이 안전하다.
-- `서브차량 제어`는 `serial_bridge`, `sim_vehicle_node`, `supervisor_node`, `watchdog_node`, `twist_mux` launch 구성이 핵심 근거다.
-- `sim_vehicle_node.py`에는 현재 오타로 보이는 `retun`, `waning`이 있어 fresh 실행 전 수정/검증이 필요하다.
-- `AssignMission.srv`는 인터페이스 파일은 있으나 server/client 사용처를 찾지 못했으므로 구현 기능처럼 말하지 않는다.
-- `Action Server`는 프로젝트 내부 구현을 찾지 못했고, 주요 Action 사용은 Nav2/trajectory controller에 대한 Action Client로 설명하는 것이 안전하다.
-
-## 5. 면접에서 설명해야 할 ROS2 질문 10개
-
-1. 이 프로젝트에서 ROS2 Node는 어떤 기준으로 나뉘어 있나요?
-2. `/fleet/status`와 `/<vehicle>/heartbeat`는 각각 어떤 역할을 하나요?
-3. `supervisor_node`와 `watchdog_node`의 차이는 무엇인가요?
-4. 웹 Dashboard에서 차량 제어 명령이 들어오면 ROS2 Topic으로 어떻게 전달되나요?
-5. `NavigateToPose` Action Client를 사용한 이유와 Topic 제어와의 차이는 무엇인가요?
-6. `OverrideCommand`, `FleetHeartbeat`, `FleetStatus` 같은 Custom Message를 만든 이유는 무엇인가요?
-7. `Service`는 이 프로젝트에서 어디에 사용되며 Topic과 어떤 차이가 있나요?
-8. `launch argument`와 `ROS2 parameter`는 각각 어떤 용도로 사용되나요?
-9. 실차 `serial_bridge`와 시뮬레이션 `sim_vehicle_node`의 공통점과 차이는 무엇인가요?
-10. 현재 ROS2 통신 구조에서 아직 검증이 필요한 부분과 개선하고 싶은 부분은 무엇인가요?
-
-## 6. 내가 직접 보완해야 할 TODO
+## 4. 남은 확인 항목
 
 - 실제 실행 후 `ros2 node list`, `ros2 topic list -t`, `ros2 service list -t`, `ros2 action list -t` 결과를 이 문서에 캡처 또는 로그로 추가한다.
 - `coordinator_node`, `scout_localizer_node`, `patrol_planner_node`, `map_readiness_node`, `map_merge`의 세부 input/output topic을 실행 결과와 함께 한 번 더 확인한다.
-- `AssignMission.srv`가 실제로 사용되지 않는다면 README/면접에서는 "인터페이스 파일은 있으나 연결 구현은 확인 필요"로 설명한다.
 - Dashboard 실행 화면, ROS2 graph, Topic echo 결과를 `docs/images/` 또는 `docs/videos/`에 추가한다.
 - `sim_vehicle_node.py` 오타 수정 후 fresh build/run 검증 결과를 `docs/portfolio/troubleshooting.md`와 README에 반영한다.

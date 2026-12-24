@@ -34,16 +34,13 @@ docker compose -f docker/sim/docker-compose.yml up -d --build
 - 웹 대시보드의 수동 조작, 비상정지, 금지구역, 순찰/커버리지 UI 골격
 - 시뮬레이션에서 coordinator가 follower 차량에 `/aipN/coord_cmd_vel`을 발행하는 구조
 
-## 면접관용 상세 문서
+## 상세 문서
 
 | 문서 | 용도 |
 |---|---|
-| `docs/PROJECT_FACTS.md` | 코드와 자료에서 확인된 사실, 추정, 확인 필요 항목 |
 | `docs/WHAT_I_DID.md` | 본인 역할과 팀 전체 구현 분리 |
 | `docs/TECH_STACK.md` | 실제 코드에서 확인되는 기술 스택 |
 | `docs/TEST_AND_LIMITATIONS.md` | 검증 범위와 한계 |
-| `docs/INTERVIEW_EXPLANATION_NOTES.md` | 30초/1분/3분 면접 답변 |
-| `docs/portfolio/company-fit-clobot-robotis.md` | 클로봇/로보티즈 공고별 연결 포인트 |
 
 ## 구현한 주요 축
 
@@ -102,7 +99,7 @@ HW-EStop > estop_lock > central override > fleet_coord > stuck_escape > autonomy
    - 동일 성능 피어 군집을 바로 구성하기보다, 공통 인터페이스를 먼저 맞춘 뒤 하드웨어 업그레이드에 열어둔 상태입니다.
 
 5. **멀티 로봇 자율 순찰 E2E 장시간 검증이 남음**
-   - 시뮬/부분 실차 검증은 진행했지만, 3대 동시 자율 순찰을 실차에서 장시간 안정 운용하는 검증은 아직 완료되지 않았습니다.
+   - 시뮬/부분 실차 검증은 진행했지만, 최종 시연에서 3대를 동시에 구동했을 때 무선 대역폭이 부족해 메인 차량만 정상 동작했습니다.
 
 ## 다음 단계
 
@@ -118,4 +115,3 @@ HW-EStop > estop_lock > central override > fleet_coord > stuck_escape > autonomy
 - `docs/images/dashboard_overview_wide.png`
 - `docs/images/dashboard_overview.png`
 - `docs/videos/dashboard_demo.gif`
-- `archive/portfolio-demo-frames/`

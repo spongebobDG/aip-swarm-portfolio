@@ -180,7 +180,7 @@ flowchart LR
 - frame rate, latency, frame drop, stale frame 판단 로직이 일부 문서/운영 기록에는 있지만, 이 문서 기준 코드에서는 통합 측정 UI로 정리되어 있지 않다.
 - camera 연결 실패, HTTP timeout, serial read error에 대한 warning log는 있으나 재시도 정책/상태 대시보드 표시는 더 보완할 수 있다.
 - `PerceptionAlert.map_position`은 일부 경로에서 기본 `Point()`로 남거나 TF 기반 추정값으로만 채워진다. 정확한 3D 위치 추정은 확인 필요다.
-- 차선 인식 기능은 코드에서 확인되지 않는다. 면접에서는 감시/화재 의심 탐지와 열화상 기반 hotspot 감시 중심으로 설명하는 것이 안전하다.
+- 차선 인식 기능은 코드에서 확인되지 않는다. 감시/화재 의심 탐지와 열화상 기반 hotspot 감시 중심으로 설명하는 것이 안전하다.
 
 ## 8. 개선 방향
 
@@ -191,32 +191,16 @@ flowchart LR
 | frame stale 표시 | 마지막 frame 수신 시각이 오래되면 웹관제에서 즉시 알 수 있음 | 높음 |
 | camera 연결 실패 상태 topic 추가 | HTTP timeout, camera driver 미기동, thermal serial error를 관제 UI에 명확히 표시 | 높음 |
 | image topic parameter 정리 | `/<vid>/arm/image_raw/compressed`와 `/<vid>/image_raw/compressed` 경로 혼동을 줄임 | 높음 |
-| YOLO 모델/데이터셋 근거 정리 | fire/smoke 전용 모델 여부, 학습 데이터, confidence 기준을 면접에서 설명 가능 | 중간 |
+| YOLO 모델/데이터셋 근거 정리 | fire/smoke 전용 모델 여부, 학습 데이터, confidence 기준을 명확히 할 수 있음 | 중간 |
 | fallback 경로 문서화 | `camera_ros`, `v4l2_camera`, Vision Pi HTTP bridge 중 어떤 조건에서 어떤 경로를 쓰는지 명확화 | 중간 |
 | image 변환 경로 일관성 검토 | `cv_bridge` 사용 경로와 NumPy 직접 변환 경로의 encoding/error handling 기준을 맞출 수 있음 | 낮음 |
 | alert false positive 기록 | thermal threshold와 vision confidence 조합이 실제로 어떤 오탐을 냈는지 기록하면 감시 기능 설명력이 좋아짐 | 중간 |
 | 웹관제 frame diagnostics | FPS, latency, 마지막 수신 시각, source topic, image size를 vision panel에 표시 | 중간 |
 
-## 9. 예상 면접 질문 10개와 답변 방향
-
-| 질문 | 답변 방향 |
-|---|---|
-| 1. 이 프로젝트에서 비전카메라는 어떤 역할인가요? | 원격 관제 화면 제공과 열화상 기반 이상 감시를 보조하는 입력 장치라고 설명한다. 완전한 상용 탐지 시스템이라고 과장하지 않는다. |
-| 2. RGB 카메라 프레임은 어디서 들어오나요? | `camera_ros`/`v4l2_camera_node` launch 경로와 Vision Pi HTTP bridge 경로가 확인된다고 설명한다. 직접 `cv2.VideoCapture` 구현은 없다고 말한다. |
-| 3. OpenCV는 어디에 사용했나요? | JPEG decode, RGB 변환, 회전 보정, homography, heatmap, bbox drawing, resize, JPEG encode에 사용했다고 코드 근거로 설명한다. |
-| 4. `sensor_msgs/Image`와 `CompressedImage`를 어떻게 구분했나요? | thermal raw/viz는 `Image`, RGB JPEG나 perception visualization은 `CompressedImage` 중심이라고 설명한다. |
-| 5. `cv_bridge`를 사용했나요? | Scout ArUco localizer에서는 사용하고, perception/dashboard 일부 경로는 `numpy.frombuffer()`와 직접 message field 구성을 사용한다고 구분해 답한다. |
-| 6. 객체 인식은 실제로 구현되어 있나요? | `central_fusion_node.py`에 YOLOv8 호출 코드는 있으나 fire/smoke 전용 모델과 정확도 검증은 확인 필요라고 답한다. |
-| 7. 열화상 감시는 어떻게 동작하나요? | 32x24 온도 배열에서 최고 온도와 hotspot을 찾고, 연속 frame threshold를 넘으면 `PerceptionAlert`를 발행한다고 설명한다. |
-| 8. 카메라 화면은 웹으로 어떻게 전달되나요? | ROS2 image topic을 dashboard backend가 구독한 뒤 base64 WebSocket `vision` 메시지로 보내고, 브라우저가 data URL로 표시한다고 설명한다. |
-| 9. 현재 비전 연동의 가장 큰 한계는 무엇인가요? | FPS/latency 측정, 카메라 실패 상태 표시, topic 정합, YOLO 모델 검증이 부족하다고 답한다. |
-| 10. 개선한다면 무엇부터 하겠나요? | frame diagnostics, camera failure handling, image topic 계약 정리, latency 측정, 모델 검증 순서로 개선하겠다고 답한다. |
-
-## 10. 내가 직접 확인해야 할 TODO
+## 9. 남은 확인 항목
 
 - 실제 실행 환경에서 `ros2 topic list -t`로 RGB/thermal image topic 이름을 확인한다.
 - `central_fusion_node` 실행 시 `image_topic` parameter가 실제 camera output과 맞는지 확인한다.
 - `ultralytics` 설치 여부와 실제 사용 모델 파일 경로를 확인한다.
-- fire/smoke 전용 모델이 아니라면 README와 면접에서는 “YOLO 연동 코드가 있으나 탐지 모델 검증 필요”로 설명한다.
 - 웹관제에서 RGB/thermal frame FPS와 지연 시간을 캡처해 포트폴리오 자료로 남긴다.
 - 카메라 연결 실패, HTTP timeout, serial read error가 웹관제에 어떻게 보이는지 테스트한다.

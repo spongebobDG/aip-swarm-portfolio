@@ -74,7 +74,7 @@ git push -u origin feature/<이름>-<기능>
 2. **장애물 충돌 없음** — 웨이포인트 변경 시 `inflation_radius=0.35m` 검증 스크립트 실행
 3. **네임스페이스 규약** — 새 토픽은 `/<ns>/` 접두사 준수 (`main`, `scout_N`)
 4. **시크릿 없음** — `secrets.ini`, `.env`, `keystore/` 포함 금지
-5. **CLAUDE.md 규칙 준수** — 차량 자체 SW(`my_ros_env`) 수정 금지
+5. **담당 범위 준수** — 차량 자체 SW(`my_ros_env`) 수정 금지
 
 ---
 
